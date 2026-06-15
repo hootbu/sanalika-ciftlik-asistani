@@ -22,6 +22,25 @@ basit bir defter olarak çalışır.
 - **İstatistik** — Toplam hasat sayısı, en çok ekilen ürün, en kârlı ürün ve ürün bazlı
   kâr/zararı gösteren basit bir bar grafik.
 
+## Ekran görüntüleri
+
+<table>
+  <tr>
+    <td align="center"><strong>Zamanlayıcı</strong></td>
+    <td align="center"><strong>Kâr/Zarar</strong></td>
+    <td align="center"><strong>İstatistik</strong></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="assets/screenshots/timer.png" width="280" alt="Zamanlayıcı sekmesi"></td>
+    <td valign="top"><img src="assets/screenshots/profit.png" width="280" alt="Kâr/Zarar sekmesi"></td>
+    <td valign="top"><img src="assets/screenshots/stats.png" width="280" alt="İstatistik sekmesi"></td>
+  </tr>
+</table>
+
+Süre dolduğunda masaüstü bildirimi:
+
+<img src="assets/screenshots/notification.png" width="460" alt="Hasat zamanı bildirimi">
+
 ## Kurulum (geliştirici modu)
 
 Eklenti mağazada değil; manuel olarak yüklenir:
