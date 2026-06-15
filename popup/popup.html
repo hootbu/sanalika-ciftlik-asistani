@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>Sanalika Çiftlik Asistanı</title>
+</head>
+<body>
+  <!-- Tab Navigasyonu -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="timer">Zamanlayıcı</button>
+    <button class="tab-btn" data-tab="profit">Kâr/Zarar</button>
+    <button class="tab-btn" data-tab="stats">İstatistik</button>
+  </div>
+
+  <!-- Sayfa 1: Zamanlayıcı -->
+  <div id="timer-page" class="page active">
+    <div id="crop-grid" class="crop-grid"></div>
+
+    <div class="section-divider">~ ~ ~ Aktif Alarmlar ~ ~ ~</div>
+
+    <div id="alarm-list" class="alarm-list">
+      <div class="empty-state">Henüz alarm yok. Yukarıdan tohum ekle!</div>
+    </div>
+  </div>
+
+  <!-- Sayfa 2: Kâr/Zarar -->
+  <div id="profit-page" class="page">
+    <div class="receipt">
+      <div class="receipt-header">SANALIKA ÇİFTLİK FİŞİ</div>
+      <div class="receipt-divider"></div>
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>Adet</th>
+            <th>Maliyet</th>
+            <th>Satış</th>
+          </tr>
+        </thead>
+        <tbody id="profit-tbody"></tbody>
+      </table>
+      <div class="receipt-divider"></div>
+      <div class="receipt-totals">
+        <div class="total-row">
+          <span>Toplam Gider:</span>
+          <span id="total-cost" class="cost">0 sanil</span>
+        </div>
+        <div class="total-row">
+          <span>Toplam Gelir:</span>
+          <span id="total-revenue" class="revenue">0 sanil</span>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="total-row net">
+          <span>NET KÂR:</span>
+          <span id="net-profit">0 sanil</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profit-actions">
+      <button id="btn-import" class="action-btn">Import</button>
+      <button id="btn-export" class="action-btn">Export</button>
+      <button id="btn-trash" class="action-btn trash-btn">🗑</button>
+    </div>
+  </div>
+
+  <!-- Sayfa 3: İstatistik -->
+  <div id="stats-page" class="page">
+    <div class="receipt">
+      <div class="receipt-header">İSTATİSTİKLER</div>
+      <div class="receipt-divider"></div>
+      <div id="stats-summary" class="stats-summary"></div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-header">ÜRÜN BAZLI KÂR</div>
+      <div id="stats-chart" class="stats-chart"></div>
+    </div>
+  </div>
+
+  <!-- Hasat Modalı -->
+  <div id="harvest-modal" class="modal hidden">
+    <div class="modal-content">
+      <p id="harvest-modal-title"></p>
+      <label class="harvest-checkbox-label">
+        <input type="checkbox" id="harvest-prev-checkbox">
+        <span>Önceki hasattan (maliyet=0)</span>
+      </label>
+      <div class="harvest-input-group">
+        <label for="harvest-revenue-input">Satış geliri:</label>
+        <div class="harvest-input-wrapper">
+          <input type="number" id="harvest-revenue-input" min="0" placeholder="0">
+          <span class="harvest-input-suffix">sanil</span>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button id="btn-harvest-save" class="modal-btn">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çöp Modalı -->
+  <div id="trash-modal" class="modal hidden">
+    <div class="modal-content">
+      <p>Toplamı da silmek ister misin?</p>
+      <div class="modal-buttons">
+        <button id="btn-trash-yes" class="modal-btn">Evet</button>
+        <button id="btn-trash-no" class="modal-btn">Hayır</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Düzenleme Modalı -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <p id="edit-modal-title">Kaydı Düzenle</p>
+      <div class="harvest-input-group">
+        <label for="edit-quantity-input">Adet:</label>
+        <div class="harvest-input-wrapper">
+          <input type="number" id="edit-quantity-input" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="harvest-input-group">
+        <label for="edit-cost-input">Maliyet:</label>
+        <div class="harvest-input-wrapper">
+          <input type="number" id="edit-cost-input" min="0" placeholder="0">
+          <span class="harvest-input-suffix">sanil</span>
+        </div>
+      </div>
+      <div class="harvest-input-group">
+        <label for="edit-revenue-input">Satış:</label>
+        <div class="harvest-input-wrapper">
+          <input type="number" id="edit-revenue-input" min="0" placeholder="0">
+          <span class="harvest-input-suffix">sanil</span>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button id="btn-edit-delete" class="modal-btn edit-delete-btn">Sil</button>
+        <button id="btn-edit-cancel" class="modal-btn">İptal</button>
+        <button id="btn-edit-save" class="modal-btn">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/alarm-manager.js"></script>
+  <script src="timer-page.js"></script>
+  <script src="profit-page.js"></script>
+  <script src="stats-page.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

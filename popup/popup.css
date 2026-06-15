@@ -1,0 +1,632 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('../assets/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 420px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background-color: #1a120d;
+  color: #f5deb3;
+  image-rendering: pixelated;
+}
+
+/* ===== TAB BAR ===== */
+.tab-bar {
+  display: flex;
+  border-bottom: 4px solid #342418;
+  background: #261c14;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #d2b48c;
+  background: #261c14;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn:hover {
+  background: #342418;
+  color: #f5deb3;
+}
+
+.tab-btn.active {
+  color: #ffd700;
+  background: #1a120d;
+  border-bottom: 3px solid #ffd700;
+}
+
+/* ===== PAGES ===== */
+.page {
+  display: none;
+  padding: 12px;
+}
+.page.active {
+  display: block;
+}
+.page.active#profit-page,
+.page.active#stats-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== CROP GRID ===== */
+.crop-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.crop-card {
+  background: #342418;
+  border: 2px solid #4a3728;
+  padding: 6px 4px;
+  text-align: center;
+  box-shadow:
+    2px 2px 0px #0d0906,
+    inset 1px 1px 0px #4a3728;
+  transition: transform 0.1s;
+}
+
+.crop-card:hover {
+  transform: scale(1.02);
+}
+
+.crop-img {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 4px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.crop-img-placeholder {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 4px;
+  background: #4a3728;
+  border: 1px dashed #d2b48c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.crop-name {
+  font-size: 7px;
+  color: #ffd700;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crop-time {
+  font-size: 6px;
+  color: #5dade2;
+  margin-bottom: 4px;
+}
+
+.crop-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.crop-btn {
+  width: 18px;
+  height: 18px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+  background: #1a120d;
+  color: #f5deb3;
+  border: 2px solid #4a3728;
+  cursor: pointer;
+  box-shadow: 1px 1px 0px #0d0906;
+  padding: 0;
+}
+
+.crop-btn:hover {
+  background: #4a3728;
+  color: #ffd700;
+}
+
+.crop-btn:active {
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+.crop-count {
+  min-width: 14px;
+  text-align: center;
+  font-size: 8px;
+  color: #ffd700;
+}
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  text-align: center;
+  font-size: 9px;
+  color: #d2b48c;
+  padding: 8px 0;
+  border-top: 2px dashed #342418;
+  border-bottom: 2px dashed #342418;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+/* ===== ALARM LIST ===== */
+.alarm-list {
+  min-height: 70px;
+}
+
+.empty-state {
+  text-align: center;
+  font-size: 9px;
+  color: #4a3728;
+  padding: 24px 12px;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  background: #261c14;
+  border: 1px solid #342418;
+  border-left: 3px solid #5dade2;
+}
+
+.alarm-item.completed {
+  border-left-color: #4caf50;
+  background: #1d2a1d;
+}
+
+.alarm-item-img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+.alarm-item-img-placeholder {
+  width: 24px;
+  height: 24px;
+  background: #4a3728;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alarm-item-info {
+  flex: 1;
+  font-size: 9px;
+}
+
+.alarm-item-name {
+  color: #f5deb3;
+}
+
+.alarm-item-count {
+  color: #ffd700;
+}
+
+.alarm-item-time {
+  font-size: 10px;
+  color: #5dade2;
+  min-width: 55px;
+  text-align: right;
+}
+
+.alarm-item-time.done {
+  color: #4caf50;
+  font-size: 9px;
+}
+
+.alarm-complete-btn {
+  background: #4caf50;
+  color: #fff;
+  border: 2px solid #388e3c;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 4px 7px;
+  cursor: pointer;
+  box-shadow: 1px 1px 0px #0d0906;
+}
+
+.alarm-complete-btn:hover {
+  background: #66bb6a;
+}
+
+.alarm-complete-btn:active {
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+/* ===== RECEIPT (Kâr/Zarar Fişi) ===== */
+.receipt {
+  background: #fdf5e6;
+  color: #333;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 2px solid #d2b48c;
+  box-shadow: 3px 3px 0px #0d0906;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.receipt-header {
+  text-align: center;
+  font-size: 10px;
+  color: #333;
+  padding-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.receipt-divider {
+  border-top: 2px dashed #d2b48c;
+  margin: 8px 0;
+}
+
+.receipt-table-wrapper {
+  flex: 1;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9px;
+}
+
+.receipt-table th {
+  text-align: left;
+  padding: 5px 3px;
+  color: #666;
+  font-weight: normal;
+  border-bottom: 1px solid #d2b48c;
+}
+
+.receipt-table td {
+  padding: 5px 3px;
+  border-bottom: 1px dotted #e0d5c0;
+}
+
+.receipt-table .cost {
+  color: #e74c3c;
+}
+
+.receipt-table .revenue {
+  color: #4caf50;
+}
+
+.receipt-totals {
+  padding-top: 6px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 9px;
+}
+
+.total-row .cost {
+  color: #e74c3c;
+}
+
+.total-row .revenue {
+  color: #4caf50;
+}
+
+.total-row.net {
+  font-size: 10px;
+  padding-top: 8px;
+}
+
+.total-row.net span:last-child {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.total-row.net span:last-child.negative {
+  color: #e74c3c;
+}
+
+.receipt-table .empty-row td {
+  height: 26px;
+  border-bottom: 1px dotted #e0d5c0;
+}
+
+/* ===== PROFIT ACTIONS ===== */
+.profit-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.action-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 10px 14px;
+  background: #342418;
+  color: #f5deb3;
+  border: 2px solid #4a3728;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #0d0906;
+}
+
+.action-btn:hover {
+  background: #4a3728;
+  color: #ffd700;
+}
+
+.action-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.trash-btn {
+  margin-left: auto;
+  background: #5c2020;
+  border-color: #8b3a3a;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.trash-btn:hover {
+  background: #8b3a3a;
+}
+
+/* ===== STATS PAGE ===== */
+.stats-summary {
+  padding: 6px 0;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 9px;
+  border-bottom: 1px dotted #e0d5c0;
+}
+
+.stat-label {
+  color: #666;
+}
+
+.stat-value {
+  color: #333;
+  text-align: right;
+}
+
+.stat-value.profit-positive {
+  color: #4caf50;
+}
+
+.stat-value.profit-negative {
+  color: #e74c3c;
+}
+
+.stat-empty {
+  text-align: center;
+  font-size: 9px;
+  color: #999;
+  padding: 24px 0;
+}
+
+.stats-chart {
+  padding: 8px 0;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.bar-label {
+  font-size: 8px;
+  color: #666;
+  min-width: 70px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: #e8e0d4;
+  border: 1px solid #d2b48c;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.bar-fill.bar-positive {
+  background: #4caf50;
+}
+
+.bar-fill.bar-negative {
+  background: #e74c3c;
+}
+
+.bar-value {
+  font-size: 8px;
+  min-width: 55px;
+  text-align: right;
+}
+
+.bar-value.bar-positive {
+  color: #4caf50;
+}
+
+.bar-value.bar-negative {
+  color: #e74c3c;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #342418;
+  border: 3px solid #ffd700;
+  padding: 20px;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 4px 4px 0px #0d0906;
+}
+
+.modal-content p {
+  font-size: 10px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+  color: #f5deb3;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 10px 14px;
+  background: #1a120d;
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #0d0906;
+}
+
+.modal-btn:hover {
+  background: #ffd700;
+  color: #1a120d;
+}
+
+.modal-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+/* ===== HARVEST MODAL ===== */
+.harvest-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 9px;
+  color: #d2b48c;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.harvest-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ffd700;
+  cursor: pointer;
+}
+
+.harvest-input-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.harvest-input-group label {
+  display: block;
+  font-size: 9px;
+  color: #d2b48c;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.harvest-input-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.harvest-input-wrapper input[type="number"] {
+  width: 140px;
+  padding: 8px 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: #1a120d;
+  color: #ffd700;
+  border: 2px solid #4a3728;
+  text-align: right;
+}
+
+.harvest-input-wrapper input[type="number"]:focus {
+  outline: none;
+  border-color: #ffd700;
+}
+
+.harvest-input-suffix {
+  font-size: 9px;
+  color: #d2b48c;
+}
+
+/* ===== EDIT ROW CLICK ===== */
+.receipt-table tbody tr:not(.empty-row) {
+  cursor: pointer;
+}
+
+.receipt-table tbody tr:not(.empty-row):hover {
+  background: #f0e6d2;
+}
+
+.edit-delete-btn {
+  background: #5c2020 !important;
+  border-color: #8b3a3a !important;
+  color: #f5deb3 !important;
+}
+
+.edit-delete-btn:hover {
+  background: #8b3a3a !important;
+  color: #ffd700 !important;
+}

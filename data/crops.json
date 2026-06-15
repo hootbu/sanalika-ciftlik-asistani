@@ -1,0 +1,67 @@
+{
+  "crops": [
+    {
+      "id": "onion",
+      "name": "Soğan",
+      "growTimeMinutes": 15,
+      "buyPrice": 20,
+      "image": "assets/crops/onion.png"
+    },
+    {
+      "id": "potato",
+      "name": "Patates",
+      "growTimeMinutes": 30,
+      "buyPrice": 30,
+      "image": "assets/crops/potato.png"
+    },
+    {
+      "id": "tomato",
+      "name": "Domates",
+      "growTimeMinutes": 30,
+      "buyPrice": 40,
+      "image": "assets/crops/tomato.png"
+    },
+    {
+      "id": "pepper",
+      "name": "Biber",
+      "growTimeMinutes": 60,
+      "buyPrice": 80,
+      "image": "assets/crops/pepper.png"
+    },
+    {
+      "id": "strawberry",
+      "name": "Çilek",
+      "growTimeMinutes": 240,
+      "buyPrice": 40,
+      "image": "assets/crops/strawberry.png"
+    },
+    {
+      "id": "watermelon",
+      "name": "Karpuz",
+      "growTimeMinutes": 240,
+      "buyPrice": 60,
+      "image": "assets/crops/watermelon.png"
+    },
+    {
+      "id": "melon",
+      "name": "Kavun",
+      "growTimeMinutes": 240,
+      "buyPrice": 100,
+      "image": "assets/crops/melon.png"
+    },
+    {
+      "id": "corn",
+      "name": "Mısır",
+      "growTimeMinutes": 240,
+      "buyPrice": 60,
+      "image": "assets/crops/corn.png"
+    },
+    {
+      "id": "wheat",
+      "name": "Buğday",
+      "growTimeMinutes": 240,
+      "buyPrice": 50,
+      "image": "assets/crops/wheat.png"
+    }
+  ]
+}

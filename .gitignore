@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Claude Code yerel ayarları
+.claude/
+
+# Paketlenmiş çıktı
+*.zip
+dist/
