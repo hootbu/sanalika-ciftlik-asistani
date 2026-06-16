@@ -1,6 +1,10 @@
-# Sanalika Çiftlik Asistanı
+<p align="center">
+  <img src="assets/icons/icon.png" width="128" alt="Sanalika Çiftlik Asistanı logosu">
+</p>
 
-**🇹🇷 Türkçe · [🇬🇧 English](#english)**
+<h1 align="center">Sanalika Çiftlik Asistanı</h1>
+
+<p align="center"><strong>🇹🇷 Türkçe · <a href="#english">🇬🇧 English</a></strong></p>
 
 Sanalika oyununun çiftlik bölümü için yazılmış, **gayriresmi** bir tarayıcı eklentisi.
 Ekim sürelerini takip eden bir zamanlayıcı ve bastığın tohumların kâr/zararını hesaplayan
